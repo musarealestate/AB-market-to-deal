@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>AB | Acquisition Intelligence Portal</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:#f4f1e9;
+  color:#23352d;
+  font:16px/1.6 system-ui,sans-serif
+}
+
+header{
+  background:#192b24;
+  color:#fff;
+  padding:48px 24px;
+  border-bottom:4px solid #b69b6d
+}
+
+main,.wrap{
+  max-width:1100px;
+  margin:auto
+}
+
+main{padding:24px}
+
+h1{
+  font-size:clamp(30px,5vw,48px);
+  line-height:1.15;
+  margin:12px 0
+}
+
+h2{font-size:22px}
+
+h3{
+  font-size:17px;
+  margin:0 0 8px
+}
+
+.eyebrow{
+  font-size:12px;
+  letter-spacing:2px;
+  color:#d3bb8d;
+  font-weight:700
+}
+
+.panel,article{
+  background:#fff;
+  border:1px solid #dedbd2;
+  border-radius:12px;
+  padding:22px
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+  gap:16px
+}
+
+.fields{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:14px
+}
+
+label{
+  display:block;
+  font-weight:600
+}
+
+input,select{
+  width:100%;
+  padding:12px;
+  border:1px solid #b9bdb6;
+  border-radius:6px;
+  background:white;
+  font:inherit;
+  color:inherit
+}
+
+button,a.btn{
+  display:inline-block;
+  border:1px solid #294537;
+  border-radius:6px;
+  background:#294537;
+  color:white;
+  padding:9px 13px;
+  font:600 13px system-ui;
+  text-decoration:none;
+  cursor:pointer
+}
+
+button.secondary{
+  background:white;
+  color:#294537
+}
+
+button:disabled{
+  opacity:.45;
+  cursor:not-allowed
+}
+
+article{
+  display:flex;
+  flex-direction:column
+}
+
+article p{
+  flex:1;
+  font-size:14px
+}
+
+.actions{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap
+}
+
+.muted{
+  color:#68736a;
+  font-size:14px
+}
+
+.num{
+  color:#937447;
+  font-size:12px;
+  letter-spacing:1px;
+  font-weight:bold
+}
+
+.check{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:9px 0;
+  font-weight:400
+}
+
+.check input{
+  width:18px;
+  height:18px;
+  accent-color:#294537
+}
+
+progress{
+  width:100%;
+  accent-color:#294537
+}
+
+footer{
+  text-align:center;
+  padding:30px;
+  background:#192b24;
+  color:#e9e3d5
+}
+
+a{color:#294537}
+
+section{margin:26px 0}
+
+#status{min-height:24px}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible{
+  outline:3px solid #b69b6d;
+  outline-offset:3px
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="wrap">
+
+    <div class="eyebrow">
+      MUSA REAL ESTATE COMMUNITY
+    </div>
+
+    <h1>AB | Market-to-Deal</h1>
+
+    <div style="color:#d3bb8d;font-size:20px">
+      Acquisition Intelligence Portal
+    </div>
+
+    <p>
+      Follow the evidence and allow it to select the market.
+    </p>
+
+  </div>
+</header>
+
+<main>
+
+  <!-- WORKING MARKET -->
+
+  <section class="panel">
+
+    <h2>01 · Set your working market</h2>
+
+    <div class="fields">
+
+      <label>
+        Assigned state
+
+        <select id="state">
+          <option value="">Select your state</option>
+        </select>
+      </label>
+
+      <label>
+        City (optional)
+
+        <input id="city"
+        placeholder="e.g. Indianapolis">
+      </label>
+
+      <label>
+        ZIP code (optional)
+
+        <input id="zip"
+        inputmode="numeric"
+        maxlength="5"
+        placeholder="e.g. 46218">
+      </label>
+
+    </div>
+
+    <p id="location" class="muted">
+      Select your assigned state to begin.
+    </p>
+
+    <button class="secondary" id="reset">
+      Reset market
+    </button>
+
+  </section>
+
+  <!-- MARKET INTELLIGENCE -->
+
+  <section>
+
+    <h2>02 · Market intelligence</h2>
+
+    <p class="muted">
+      Choose a question, open Google AI Search,
+      and verify the original sources.
+    </p>
+
+    <div class="grid" id="questions"></div>
+
+    <p id="status" role="status" class="muted"></p>
+
+  </section>
+
+  <!-- DAILY CHECKLIST -->
+
+  <section class="panel">
+
+    <h2>03 · Daily acquisition checklist</h2>
+
+    <p class="muted">
+      Screen 10 properties, analyze 3,
+      and hand qualified seller opportunities
+      to the team.
+    </p>
+
+    <progress id="progress" max="8" value="0"></progress>
+
+    <p id="count"></p>
+
+    <div id="tasks"></div>
+
+    <button class="secondary" id="clearTasks">
+      Reset checklist
+    </button>
+
+  </section>
+
+</main>
+
+<footer>
+
+  <strong>
+    Amaila Brooks | MUSA Real Estate Community
+  </strong>
+
+  <p>
+    Evidence Before Selection.
+    Numbers Before Negotiation.
+    Profitability Before Acquisition.
+  </p>
+
+</footer>
+
+<script>
+
+// ALL 50 US STATES
+
+const states = 'Alabama,Alaska,Arizona,Arkansas,California,Colorado,Connecticut,Delaware,Florida,Georgia,Hawaii,Idaho,Illinois,Indiana,Iowa,Kansas,Kentucky,Louisiana,Maine,Maryland,Massachusetts,Michigan,Minnesota,Mississippi,Missouri,Montana,Nebraska,Nevada,New Hampshire,New Jersey,New Mexico,New York,North Carolina,North Dakota,Ohio,Oklahoma,Oregon,Pennsylvania,Rhode Island,South Carolina,South Dakota,Tennessee,Texas,Utah,Vermont,Virginia,Washington,West Virginia,Wisconsin,Wyoming'.split(',');
+
+const $ = id => document.getElementById(id);
+
+states.forEach(s =>
+  $('state').add(new Option(s,s))
+);
+
+
+// MARKET INTELLIGENCE QUESTIONS
+
+const topics = [
+
+  [
+    'Investor movement',
+    'Where are investors actively purchasing single-family houses in'
+  ],
+
+  [
+    'Flipping activity',
+    'Which areas have documented purchase-to-renovation-to-resale transactions in'
+  ],
+
+  [
+    'Migration intelligence',
+    'Where are people moving from and why are they relocating to'
+  ],
+
+  [
+    'Development intelligence',
+    'What major residential, commercial and infrastructure projects could affect housing demand in'
+  ],
+
+  [
+    'Employment growth',
+    'Which areas have job growth and employer expansions in'
+  ],
+
+  [
+    'Seller motivation',
+    'Which areas have increasing inventory, price reductions, extended days on market and back-on-market properties in'
+  ],
+
+  [
+    'Negotiation opportunities',
+    'Where are single-family houses closing below original asking prices in'
+  ],
+
+  [
+    'Neighborhood redevelopment',
+    'Which neighborhoods have documented redevelopment and investor activity in'
+  ],
+
+  [
+    'Distressed properties',
+    'Where are foreclosures, vacant homes and distressed listings available in'
+  ],
+
+  [
+    'Market liquidity',
+    'Which areas have sufficient closed sales, pending sales and inventory turnover in'
+  ],
+
+  [
+    'Acquisition and ARV',
+    'Which areas have active single-family inventory and comparable renovated closed sales supporting realistic net profitability in'
+  ]
+
+];
+
+
+// RESEARCH INSTRUCTIONS
+
+const suffix = ' Prioritize the latest available data, including Q3 and Q4 2026 where relevant. Provide actual statistics, cities, ZIP codes, property-level examples where applicable, original source links and publication dates. Identify missing evidence and do not invent data.';
+
+
+// DAILY ACQUISITION TASKS
+
+const tasks = [
+
+  'Research assigned market',
+
+  'Identify investor activity',
+
+  'Screen 10 active properties',
+
+  'Analyze 3 potential properties',
+
+  'Verify sold comps and ARV',
+
+  'Calculate realistic offer prices',
+
+  'Contact qualified sellers or agents',
+
+  'Update CRM and submit opportunities'
+
+];
+
+
+// CREATE ELEMENTS
+
+function el(tag,text,cls){
+
+  let e = document.createElement(tag);
+
+  e.textContent = text;
+
+  if(cls) e.className = cls;
+
+  return e;
+
+}
+
+
+// GOOGLE AI SEARCH
+
+function openSearch(q,ai){
+
+  window.open(
+    'https://www.google.com/search?' +
+    (ai ? 'udm=50&' : '') +
+    'q=' + encodeURIComponent(q),
+    '_blank',
+    'noopener,noreferrer'
+  );
+
+}
+
+
+// GENERATE LOCATION-SPECIFIC QUESTIONS
+
+function render(){
+
+  let state = $('state').value;
+
+  let area = [
+    $('zip').value.trim(),
+    $('city').value.trim(),
+    state
+  ].filter(Boolean).join(', ');
+
+  $('location').textContent = state
+    ? 'Working market: ' + area
+    : 'Select your assigned state to begin.';
+
+  $('questions').replaceChildren();
+
+  topics.forEach(([title,stem],i)=>{
+
+    let a = el('article','');
+
+    a.append(
+
+      el(
+        'div',
+        String(i+1).padStart(2,'0'),
+        'num'
+      ),
+
+      el('h3',title),
+
+      el(
+        'p',
+        stem + ' ' +
+        (area || '[Your assigned state]') +
+        '?'
+      )
+
+    );
+
+    let actions = el('div','','actions');
+
+    let q = stem + ' ' + area + '?' + suffix;
+
+    let b = el('button','Google AI Search');
+
+    let c = el(
+      'button',
+      'Copy question',
+      'secondary'
+    );
+
+    b.disabled = c.disabled = !state;
+
+    b.onclick = () => openSearch(q,true);
+
+    c.onclick = async()=>{
+
+      try{
+
+        await navigator.clipboard.writeText(q);
+
+        $('status').textContent = 'Question copied.';
+
+      }catch{
+
+        window.prompt('Copy this question:',q);
+
+      }
+
+    };
+
+    actions.append(b,c);
+
+    a.append(actions);
+
+    $('questions').append(a);
+
+  });
+
+}
+
+
+// MARKET SELECTION
+
+['state','city','zip'].forEach(id =>
+
+  $(id).addEventListener('input',render)
+
+);
+
+
+// RESET MARKET
+
+$('reset').onclick = ()=>{
+
+  ['state','city','zip'].forEach(id =>
+
+    $(id).value = ''
+
+  );
+
+  render();
+
+};
+
+
+// CHECKLIST PROGRESS
+
+function update(){
+
+  let n = document.querySelectorAll(
+    '#tasks input:checked'
+  ).length;
+
+  $('progress').value = n;
+
+  $('count').textContent =
+    n + ' of 8 tasks completed';
+
+  try{
+
+    localStorage.setItem(
+
+      'abTasks',
+
+      JSON.stringify(
+
+        [...document.querySelectorAll('#tasks input')]
+        .map(x=>x.checked)
+
+      )
+
+    );
+
+  }catch{}
+
+}
+
+
+// SAVE CHECKLIST PROGRESS
+
+let saved = [];
+
+try{
+
+  saved = JSON.parse(
+    localStorage.getItem('abTasks') || '[]'
+  );
+
+}catch{}
+
+
+// CREATE CHECKLIST
+
+tasks.forEach((t,i)=>{
+
+  let l = el('label','','check');
+
+  let c = document.createElement('input');
+
+  c.type = 'checkbox';
+
+  c.checked = !!saved[i];
+
+  c.onchange = update;
+
+  l.append(
+    c,
+    document.createTextNode(t)
+  );
+
+  $('tasks').append(l);
+
+});
+
+
+// RESET CHECKLIST
+
+$('clearTasks').onclick = ()=>{
+
+  document.querySelectorAll('#tasks input')
+  .forEach(c=>c.checked=false);
+
+  update();
+
+};
+
+
+// INITIALIZE WEBSITE
+
+render();
+
+update();
+
+</script>
+
+</body>
+</html>
