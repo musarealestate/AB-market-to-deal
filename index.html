@@ -1,75 +1,93 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>AB | Acquisition Intelligence Portal</title>
+
+<!-- AB FAVICON -->
+
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23192b24'/%3E%3Crect x='4' y='4' width='56' height='56' rx='7' fill='none' stroke='%23b69b6d' stroke-width='1.5'/%3E%3Ctext x='32' y='41' font-family='Georgia,serif' font-size='29' font-weight='bold' text-anchor='middle' fill='%23d3bb8d'%3EAB%3C/text%3E%3C/svg%3E">
+
+<meta name="theme-color" content="#192b24">
+
+<style>
+
+*{
+  box-sizing:border-box;
+}
 
 body{
   margin:0;
   background:#f4f1e9;
   color:#23352d;
-  font:16px/1.6 system-ui,sans-serif
+  font:16px/1.6 system-ui,sans-serif;
 }
 
 header{
   background:#192b24;
-  color:#fff;
+  color:#ffffff;
   padding:48px 24px;
-  border-bottom:4px solid #b69b6d
+  border-bottom:4px solid #b69b6d;
 }
 
 main,.wrap{
   max-width:1100px;
-  margin:auto
+  margin:auto;
 }
 
-main{padding:24px}
+main{
+  padding:24px;
+}
 
 h1{
   font-size:clamp(30px,5vw,48px);
   line-height:1.15;
-  margin:12px 0
+  margin:12px 0;
 }
 
-h2{font-size:22px}
+h2{
+  font-size:22px;
+}
 
 h3{
   font-size:17px;
-  margin:0 0 8px
+  margin:0 0 8px;
 }
 
 .eyebrow{
   font-size:12px;
   letter-spacing:2px;
   color:#d3bb8d;
-  font-weight:700
+  font-weight:700;
 }
 
 .panel,article{
-  background:#fff;
+  background:#ffffff;
   border:1px solid #dedbd2;
   border-radius:12px;
-  padding:22px
+  padding:22px;
 }
 
 .grid{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
-  gap:16px
+  gap:16px;
 }
 
 .fields{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-  gap:14px
+  gap:14px;
 }
 
 label{
   display:block;
-  font-weight:600
+  font-weight:600;
 }
 
 input,select{
@@ -77,9 +95,9 @@ input,select{
   padding:12px;
   border:1px solid #b9bdb6;
   border-radius:6px;
-  background:white;
+  background:#ffffff;
   font:inherit;
-  color:inherit
+  color:inherit;
 }
 
 button,a.btn{
@@ -87,49 +105,49 @@ button,a.btn{
   border:1px solid #294537;
   border-radius:6px;
   background:#294537;
-  color:white;
+  color:#ffffff;
   padding:9px 13px;
   font:600 13px system-ui;
   text-decoration:none;
-  cursor:pointer
+  cursor:pointer;
 }
 
 button.secondary{
-  background:white;
-  color:#294537
+  background:#ffffff;
+  color:#294537;
 }
 
 button:disabled{
   opacity:.45;
-  cursor:not-allowed
+  cursor:not-allowed;
 }
 
 article{
   display:flex;
-  flex-direction:column
+  flex-direction:column;
 }
 
 article p{
   flex:1;
-  font-size:14px
+  font-size:14px;
 }
 
 .actions{
   display:flex;
   gap:8px;
-  flex-wrap:wrap
+  flex-wrap:wrap;
 }
 
 .muted{
   color:#68736a;
-  font-size:14px
+  font-size:14px;
 }
 
 .num{
   color:#937447;
   font-size:12px;
   letter-spacing:1px;
-  font-weight:bold
+  font-weight:bold;
 }
 
 .check{
@@ -137,46 +155,78 @@ article p{
   align-items:center;
   gap:12px;
   padding:9px 0;
-  font-weight:400
+  font-weight:400;
 }
 
 .check input{
   width:18px;
   height:18px;
-  accent-color:#294537
+  accent-color:#294537;
+  flex-shrink:0;
 }
 
 progress{
   width:100%;
-  accent-color:#294537
+  accent-color:#294537;
 }
 
 footer{
   text-align:center;
   padding:30px;
   background:#192b24;
-  color:#e9e3d5
+  color:#e9e3d5;
 }
 
-a{color:#294537}
+a{
+  color:#294537;
+}
 
-section{margin:26px 0}
+section{
+  margin:26px 0;
+}
 
-#status{min-height:24px}
+#status{
+  min-height:24px;
+}
 
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
 select:focus-visible{
   outline:3px solid #b69b6d;
-  outline-offset:3px
+  outline-offset:3px;
 }
+
+@media(max-width:600px){
+
+  header{
+    padding:32px 18px;
+  }
+
+  main{
+    padding:16px;
+  }
+
+  .grid,.fields{
+    grid-template-columns:1fr;
+  }
+
+  .panel,article{
+    padding:18px;
+  }
+
+}
+
 </style>
+
 </head>
 
 <body>
 
+<!-- WEBSITE HEADER -->
+
 <header>
+
   <div class="wrap">
 
     <div class="eyebrow">
@@ -194,96 +244,113 @@ select:focus-visible{
     </p>
 
   </div>
+
 </header>
+
 
 <main>
 
-  <!-- WORKING MARKET -->
+<!-- WORKING MARKET -->
 
-  <section class="panel">
+<section class="panel">
 
-    <h2>01 · Set your working market</h2>
+  <h2>01 · Set your working market</h2>
 
-    <div class="fields">
+  <div class="fields">
 
-      <label>
-        Assigned state
+    <label>
 
-        <select id="state">
-          <option value="">Select your state</option>
-        </select>
-      </label>
+      Assigned state
 
-      <label>
-        City (optional)
+      <select id="state">
+        <option value="">Select your state</option>
+      </select>
 
-        <input id="city"
-        placeholder="e.g. Indianapolis">
-      </label>
+    </label>
 
-      <label>
-        ZIP code (optional)
+    <label>
 
-        <input id="zip"
+      City (optional)
+
+      <input
+        id="city"
+        placeholder="e.g. Indianapolis"
+      >
+
+    </label>
+
+    <label>
+
+      ZIP code (optional)
+
+      <input
+        id="zip"
         inputmode="numeric"
         maxlength="5"
-        placeholder="e.g. 46218">
-      </label>
+        placeholder="e.g. 46218"
+      >
 
-    </div>
+    </label>
 
-    <p id="location" class="muted">
-      Select your assigned state to begin.
-    </p>
+  </div>
 
-    <button class="secondary" id="reset">
-      Reset market
-    </button>
+  <p id="location" class="muted">
+    Select your assigned state to begin.
+  </p>
 
-  </section>
+  <button class="secondary" id="reset">
+    Reset market
+  </button>
 
-  <!-- MARKET INTELLIGENCE -->
+</section>
 
-  <section>
 
-    <h2>02 · Market intelligence</h2>
+<!-- MARKET INTELLIGENCE -->
 
-    <p class="muted">
-      Choose a question, open Google AI Search,
-      and verify the original sources.
-    </p>
+<section>
 
-    <div class="grid" id="questions"></div>
+  <h2>02 · Market intelligence</h2>
 
-    <p id="status" role="status" class="muted"></p>
+  <p class="muted">
+    Choose a question, open Google AI Search,
+    and verify the original sources.
+  </p>
 
-  </section>
+  <div class="grid" id="questions"></div>
 
-  <!-- DAILY CHECKLIST -->
+  <p id="status" role="status" class="muted"></p>
 
-  <section class="panel">
+</section>
 
-    <h2>03 · Daily acquisition checklist</h2>
 
-    <p class="muted">
-      Screen 10 properties, analyze 3,
-      and hand qualified seller opportunities
-      to the team.
-    </p>
+<!-- DAILY ACQUISITION CHECKLIST -->
 
-    <progress id="progress" max="8" value="0"></progress>
+<section class="panel">
 
-    <p id="count"></p>
+  <h2>03 · Daily acquisition checklist</h2>
 
-    <div id="tasks"></div>
+  <p class="muted">
+    Screen 10 properties, analyze 3,
+    and hand qualified seller opportunities
+    to the team.
+  </p>
 
-    <button class="secondary" id="clearTasks">
-      Reset checklist
-    </button>
+  <progress id="progress" max="8" value="0"></progress>
 
-  </section>
+  <p id="count"></p>
+
+  <div id="tasks"></div>
+
+  <button class="secondary" id="clearTasks">
+    Reset checklist
+  </button>
+
+</section>
 
 </main>
+
+
+<!-- WEBSITE FOOTER -->
 
 <footer>
 
@@ -299,17 +366,74 @@ select:focus-visible{
 
 </footer>
 
+
 <script>
+
 
 // ALL 50 US STATES
 
-const states = 'Alabama,Alaska,Arizona,Arkansas,California,Colorado,Connecticut,Delaware,Florida,Georgia,Hawaii,Idaho,Illinois,Indiana,Iowa,Kansas,Kentucky,Louisiana,Maine,Maryland,Massachusetts,Michigan,Minnesota,Mississippi,Missouri,Montana,Nebraska,Nevada,New Hampshire,New Jersey,New Mexico,New York,North Carolina,North Dakota,Ohio,Oklahoma,Oregon,Pennsylvania,Rhode Island,South Carolina,South Dakota,Tennessee,Texas,Utah,Vermont,Virginia,Washington,West Virginia,Wisconsin,Wyoming'.split(',');
+const states = [
+
+  "Alabama",
+  "Alaska",
+  "Arizona",
+  "Arkansas",
+  "California",
+  "Colorado",
+  "Connecticut",
+  "Delaware",
+  "Florida",
+  "Georgia",
+  "Hawaii",
+  "Idaho",
+  "Illinois",
+  "Indiana",
+  "Iowa",
+  "Kansas",
+  "Kentucky",
+  "Louisiana",
+  "Maine",
+  "Maryland",
+  "Massachusetts",
+  "Michigan",
+  "Minnesota",
+  "Mississippi",
+  "Missouri",
+  "Montana",
+  "Nebraska",
+  "Nevada",
+  "New Hampshire",
+  "New Jersey",
+  "New Mexico",
+  "New York",
+  "North Carolina",
+  "North Dakota",
+  "Ohio",
+  "Oklahoma",
+  "Oregon",
+  "Pennsylvania",
+  "Rhode Island",
+  "South Carolina",
+  "South Dakota",
+  "Tennessee",
+  "Texas",
+  "Utah",
+  "Vermont",
+  "Virginia",
+  "Washington",
+  "West Virginia",
+  "Wisconsin",
+  "Wyoming"
+
+];
 
 const $ = id => document.getElementById(id);
 
-states.forEach(s =>
-  $('state').add(new Option(s,s))
-);
+states.forEach(state => {
+
+  $("state").add(new Option(state,state));
+
+});
 
 
 // MARKET INTELLIGENCE QUESTIONS
@@ -317,223 +441,288 @@ states.forEach(s =>
 const topics = [
 
   [
-    'Investor movement',
-    'Where are investors actively purchasing single-family houses in'
+    "Investor movement",
+    "Where are investors actively purchasing single-family houses in"
   ],
 
   [
-    'Flipping activity',
-    'Which areas have documented purchase-to-renovation-to-resale transactions in'
+    "Flipping activity",
+    "Which areas have documented purchase-to-renovation-to-resale transactions in"
   ],
 
   [
-    'Migration intelligence',
-    'Where are people moving from and why are they relocating to'
+    "Migration intelligence",
+    "Where are people moving from and why are they relocating to"
   ],
 
   [
-    'Development intelligence',
-    'What major residential, commercial and infrastructure projects could affect housing demand in'
+    "Development intelligence",
+    "What major residential, commercial and infrastructure projects could affect housing demand in"
   ],
 
   [
-    'Employment growth',
-    'Which areas have job growth and employer expansions in'
+    "Employment growth",
+    "Which areas have job growth and employer expansions in"
   ],
 
   [
-    'Seller motivation',
-    'Which areas have increasing inventory, price reductions, extended days on market and back-on-market properties in'
+    "Seller motivation",
+    "Which areas have increasing inventory, price reductions, extended days on market and back-on-market properties in"
   ],
 
   [
-    'Negotiation opportunities',
-    'Where are single-family houses closing below original asking prices in'
+    "Negotiation opportunities",
+    "Where are single-family houses closing below original asking prices in"
   ],
 
   [
-    'Neighborhood redevelopment',
-    'Which neighborhoods have documented redevelopment and investor activity in'
+    "Neighborhood redevelopment",
+    "Which neighborhoods have documented redevelopment and investor activity in"
   ],
 
   [
-    'Distressed properties',
-    'Where are foreclosures, vacant homes and distressed listings available in'
+    "Distressed properties",
+    "Where are foreclosures, vacant homes and distressed listings available in"
   ],
 
   [
-    'Market liquidity',
-    'Which areas have sufficient closed sales, pending sales and inventory turnover in'
+    "Market liquidity",
+    "Which areas have sufficient closed sales, pending sales and inventory turnover in"
   ],
 
   [
-    'Acquisition and ARV',
-    'Which areas have active single-family inventory and comparable renovated closed sales supporting realistic net profitability in'
+    "Acquisition and ARV",
+    "Which areas have active single-family inventory and comparable renovated closed sales supporting realistic net profitability in"
   ]
 
 ];
 
 
-// RESEARCH INSTRUCTIONS
+// AUTOMATIC QUESTION INSTRUCTIONS
 
-const suffix = ' Prioritize the latest available data, including Q3 and Q4 2026 where relevant. Provide actual statistics, cities, ZIP codes, property-level examples where applicable, original source links and publication dates. Identify missing evidence and do not invent data.';
+const suffix =
+
+  " Prioritize the latest available data, including Q3 and Q4 2026 where relevant. Provide actual statistics, cities, ZIP codes, property-level examples where applicable, original source links and publication dates. Identify missing evidence and do not invent data.";
 
 
 // DAILY ACQUISITION TASKS
 
 const tasks = [
 
-  'Research assigned market',
+  "Research assigned market",
 
-  'Identify investor activity',
+  "Identify investor activity",
 
-  'Screen 10 active properties',
+  "Screen 10 active properties",
 
-  'Analyze 3 potential properties',
+  "Analyze 3 potential properties",
 
-  'Verify sold comps and ARV',
+  "Verify sold comps and ARV",
 
-  'Calculate realistic offer prices',
+  "Calculate realistic offer prices",
 
-  'Contact qualified sellers or agents',
+  "Contact qualified sellers or agents",
 
-  'Update CRM and submit opportunities'
+  "Update CRM and submit opportunities"
 
 ];
 
 
-// CREATE ELEMENTS
+// CREATE HTML ELEMENTS
 
 function el(tag,text,cls){
 
-  let e = document.createElement(tag);
+  const element = document.createElement(tag);
 
-  e.textContent = text;
+  element.textContent = text;
 
-  if(cls) e.className = cls;
+  if(cls){
 
-  return e;
+    element.className = cls;
+
+  }
+
+  return element;
 
 }
 
 
 // GOOGLE AI SEARCH
 
-function openSearch(q,ai){
+function openSearch(question){
+
+  const url =
+
+    "https://www.google.com/search?udm=50&q="
+
+    + encodeURIComponent(question);
 
   window.open(
-    'https://www.google.com/search?' +
-    (ai ? 'udm=50&' : '') +
-    'q=' + encodeURIComponent(q),
-    '_blank',
-    'noopener,noreferrer'
+
+    url,
+
+    "_blank",
+
+    "noopener,noreferrer"
+
   );
 
 }
 
 
-// GENERATE LOCATION-SPECIFIC QUESTIONS
+// GENERATE MARKET QUESTIONS
 
 function render(){
 
-  let state = $('state').value;
+  const state = $("state").value;
 
-  let area = [
-    $('zip').value.trim(),
-    $('city').value.trim(),
+  const city = $("city").value.trim();
+
+  const zip = $("zip").value.trim();
+
+  const area = [
+
+    zip ? "ZIP code " + zip : "",
+
+    city,
+
     state
-  ].filter(Boolean).join(', ');
 
-  $('location').textContent = state
-    ? 'Working market: ' + area
-    : 'Select your assigned state to begin.';
+  ].filter(Boolean).join(", ");
 
-  $('questions').replaceChildren();
 
-  topics.forEach(([title,stem],i)=>{
+  $("location").textContent = state
 
-    let a = el('article','');
+    ? "Working market: " + area
 
-    a.append(
+    : "Select your assigned state to begin.";
+
+
+  $("questions").replaceChildren();
+
+
+  topics.forEach(([title,stem],index)=>{
+
+
+    const article = el("article","");
+
+
+    article.append(
 
       el(
-        'div',
-        String(i+1).padStart(2,'0'),
-        'num'
+
+        "div",
+
+        String(index+1).padStart(2,"0"),
+
+        "num"
+
       ),
 
-      el('h3',title),
+      el("h3",title),
 
       el(
-        'p',
-        stem + ' ' +
-        (area || '[Your assigned state]') +
-        '?'
+
+        "p",
+
+        stem + " " +
+
+        (area || "[Your assigned state]") +
+
+        "?"
+
       )
 
     );
 
-    let actions = el('div','','actions');
 
-    let q = stem + ' ' + area + '?' + suffix;
+    const actions = el("div","","actions");
 
-    let b = el('button','Google AI Search');
 
-    let c = el(
-      'button',
-      'Copy question',
-      'secondary'
-    );
+    const question =
 
-    b.disabled = c.disabled = !state;
+      stem + " " + area + "?" + suffix;
 
-    b.onclick = () => openSearch(q,true);
 
-    c.onclick = async()=>{
+    const searchButton =
+
+      el("button","Google AI Search");
+
+
+    const copyButton =
+
+      el("button","Copy question","secondary");
+
+
+    searchButton.disabled = !state;
+
+    copyButton.disabled = !state;
+
+
+    searchButton.onclick = ()=>{
+
+      openSearch(question);
+
+    };
+
+
+    copyButton.onclick = async()=>{
 
       try{
 
-        await navigator.clipboard.writeText(q);
+        await navigator.clipboard.writeText(question);
 
-        $('status').textContent = 'Question copied.';
+        $("status").textContent =
+
+          "Question copied successfully.";
 
       }catch{
 
-        window.prompt('Copy this question:',q);
+        window.prompt(
+
+          "Copy this question:",
+
+          question
+
+        );
 
       }
 
     };
 
-    actions.append(b,c);
 
-    a.append(actions);
+    actions.append(searchButton,copyButton);
 
-    $('questions').append(a);
+    article.append(actions);
+
+    $("questions").append(article);
+
 
   });
 
 }
 
 
-// MARKET SELECTION
+// UPDATE SELECTED MARKET
 
-['state','city','zip'].forEach(id =>
+["state","city","zip"].forEach(id=>{
 
-  $(id).addEventListener('input',render)
+  $(id).addEventListener("input",render);
 
-);
+});
 
 
 // RESET MARKET
 
-$('reset').onclick = ()=>{
+$("reset").onclick = ()=>{
 
-  ['state','city','zip'].forEach(id =>
+  ["state","city","zip"].forEach(id=>{
 
-    $(id).value = ''
+    $(id).value = "";
 
-  );
+  });
+
+  $("status").textContent = "";
 
   render();
 
@@ -544,25 +733,38 @@ $('reset').onclick = ()=>{
 
 function update(){
 
-  let n = document.querySelectorAll(
-    '#tasks input:checked'
-  ).length;
+  const checkboxes = [
 
-  $('progress').value = n;
+    ...document.querySelectorAll("#tasks input")
 
-  $('count').textContent =
-    n + ' of 8 tasks completed';
+  ];
+
+  const completed =
+
+    checkboxes.filter(item=>item.checked).length;
+
+
+  $("progress").max = tasks.length;
+
+  $("progress").value = completed;
+
+
+  $("count").textContent =
+
+    completed + " of " +
+
+    tasks.length + " tasks completed";
+
 
   try{
 
     localStorage.setItem(
 
-      'abTasks',
+      "abTasks",
 
       JSON.stringify(
 
-        [...document.querySelectorAll('#tasks input')]
-        .map(x=>x.checked)
+        checkboxes.map(item=>item.checked)
 
       )
 
@@ -573,49 +775,64 @@ function update(){
 }
 
 
-// SAVE CHECKLIST PROGRESS
+// LOAD SAVED CHECKLIST
 
 let saved = [];
 
 try{
 
-  saved = JSON.parse(
-    localStorage.getItem('abTasks') || '[]'
+  const stored = JSON.parse(
+
+    localStorage.getItem("abTasks") || "[]"
+
   );
+
+  saved = Array.isArray(stored) ? stored : [];
 
 }catch{}
 
 
-// CREATE CHECKLIST
+// CREATE DAILY CHECKLIST
 
-tasks.forEach((t,i)=>{
+tasks.forEach((task,index)=>{
 
-  let l = el('label','','check');
+  const label = el("label","","check");
 
-  let c = document.createElement('input');
+  const checkbox = document.createElement("input");
 
-  c.type = 'checkbox';
 
-  c.checked = !!saved[i];
+  checkbox.type = "checkbox";
 
-  c.onchange = update;
+  checkbox.checked = !!saved[index];
 
-  l.append(
-    c,
-    document.createTextNode(t)
+  checkbox.onchange = update;
+
+
+  label.append(
+
+    checkbox,
+
+    document.createTextNode(task)
+
   );
 
-  $('tasks').append(l);
+
+  $("tasks").append(label);
 
 });
 
 
-// RESET CHECKLIST
+// RESET DAILY CHECKLIST
 
-$('clearTasks').onclick = ()=>{
+$("clearTasks").onclick = ()=>{
 
-  document.querySelectorAll('#tasks input')
-  .forEach(c=>c.checked=false);
+  document.querySelectorAll("#tasks input")
+
+    .forEach(checkbox=>{
+
+      checkbox.checked = false;
+
+    });
 
   update();
 
@@ -628,7 +845,9 @@ render();
 
 update();
 
+
 </script>
 
 </body>
+
 </html>
