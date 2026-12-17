@@ -1,7 +1,6 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
 
 <meta charset="UTF-8">
@@ -9,17 +8,13 @@
 
 <title>AB | Acquisition Intelligence Portal</title>
 
-<!-- AB FAVICON -->
-
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23192b24'/%3E%3Crect x='4' y='4' width='56' height='56' rx='7' fill='none' stroke='%23b69b6d' stroke-width='1.5'/%3E%3Ctext x='32' y='41' font-family='Georgia,serif' font-size='29' font-weight='bold' text-anchor='middle' fill='%23d3bb8d'%3EAB%3C/text%3E%3C/svg%3E">
 
 <meta name="theme-color" content="#192b24">
 
 <style>
 
-*{
-  box-sizing:border-box;
-}
+*{box-sizing:border-box}
 
 body{
   margin:0;
@@ -30,7 +25,7 @@ body{
 
 header{
   background:#192b24;
-  color:#ffffff;
+  color:#fff;
   padding:48px 24px;
   border-bottom:4px solid #b69b6d;
 }
@@ -40,9 +35,7 @@ main,.wrap{
   margin:auto;
 }
 
-main{
-  padding:24px;
-}
+main{padding:24px}
 
 h1{
   font-size:clamp(30px,5vw,48px);
@@ -50,9 +43,7 @@ h1{
   margin:12px 0;
 }
 
-h2{
-  font-size:22px;
-}
+h2{font-size:22px}
 
 h3{
   font-size:17px;
@@ -67,7 +58,7 @@ h3{
 }
 
 .panel,article{
-  background:#ffffff;
+  background:#fff;
   border:1px solid #dedbd2;
   border-radius:12px;
   padding:22px;
@@ -90,14 +81,21 @@ label{
   font-weight:600;
 }
 
-input,select{
+input,select,textarea{
   width:100%;
   padding:12px;
   border:1px solid #b9bdb6;
   border-radius:6px;
-  background:#ffffff;
+  background:#fff;
   font:inherit;
   color:inherit;
+}
+
+textarea{
+  min-height:170px;
+  resize:vertical;
+  background:#faf9f5;
+  font-size:14px;
 }
 
 button,a.btn{
@@ -105,7 +103,7 @@ button,a.btn{
   border:1px solid #294537;
   border-radius:6px;
   background:#294537;
-  color:#ffffff;
+  color:#fff;
   padding:9px 13px;
   font:600 13px system-ui;
   text-decoration:none;
@@ -113,7 +111,7 @@ button,a.btn{
 }
 
 button.secondary{
-  background:#ffffff;
+  background:#fff;
   color:#294537;
 }
 
@@ -161,8 +159,8 @@ article p{
 .check input{
   width:18px;
   height:18px;
-  accent-color:#294537;
   flex-shrink:0;
+  accent-color:#294537;
 }
 
 progress{
@@ -177,43 +175,48 @@ footer{
   color:#e9e3d5;
 }
 
-a{
-  color:#294537;
+section{margin:26px 0}
+
+.alert-intro{
+  border-left:3px solid #b69b6d;
+  padding-left:14px;
+  margin-bottom:18px;
 }
 
-section{
-  margin:26px 0;
+.alert-output{
+  margin-top:16px;
 }
 
-#status{
-  min-height:24px;
+.alert-output label{
+  margin-bottom:6px;
 }
+
+.alert-actions{
+  margin-top:12px;
+}
+
+#status{min-height:24px}
 
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
-select:focus-visible{
+select:focus-visible,
+textarea:focus-visible{
   outline:3px solid #b69b6d;
   outline-offset:3px;
 }
 
 @media(max-width:600px){
 
-  header{
-    padding:32px 18px;
-  }
+  header{padding:32px 18px}
 
-  main{
-    padding:16px;
-  }
+  main{padding:16px}
 
   .grid,.fields{
     grid-template-columns:1fr;
   }
 
-  .panel,article{
-    padding:18px;
-  }
+  .panel,article{padding:18px}
 
 }
 
@@ -247,7 +250,6 @@ select:focus-visible{
 
 </header>
 
-
 <main>
 
 <!-- WORKING MARKET -->
@@ -259,8 +261,7 @@ select:focus-visible{
   <div class="fields">
 
     <label>
-
-      Assigned state
+      Assigned State
 
       <select id="state">
         <option value="">Select your state</option>
@@ -281,7 +282,7 @@ select:focus-visible{
 
     <label>
 
-      ZIP code (optional)
+      ZIP Code (optional)
 
       <input
         id="zip"
@@ -299,21 +300,121 @@ select:focus-visible{
   </p>
 
   <button class="secondary" id="reset">
-    Reset market
+    Reset Market
   </button>
 
 </section>
 
 
-<!-- MARKET INTELLIGENCE -->
+<!-- SMART MARKET INTELLIGENCE ALERT -->
+
+<section class="panel" id="alert-generator">
+
+  <h2>02 · Market Intelligence Alert</h2>
+
+  <div class="alert-intro">
+
+    <p>
+      Select your working market, choose an alert
+      type and generate your personalized research
+      prompt for ChatGPT.
+    </p>
+
+  </div>
+
+  <div class="fields">
+
+    <label>
+
+      Alert Type
+
+      <select id="alertType"></select>
+
+    </label>
+
+    <label>
+
+      Research Date
+
+      <input type="date" id="alertDate">
+
+    </label>
+
+    <label>
+
+      Response Language
+
+      <select id="alertLang">
+
+        <option>Simple English</option>
+
+        <option>Roman Urdu</option>
+
+      </select>
+
+    </label>
+
+  </div>
+
+  <div class="alert-output">
+
+    <label for="alertPrompt">
+      Your Research Prompt
+    </label>
+
+    <textarea
+      id="alertPrompt"
+      readonly
+      placeholder="Select your assigned state to generate your research prompt."
+    ></textarea>
+
+  </div>
+
+  <div class="actions alert-actions">
+
+    <button id="copyAlert" disabled>
+      Copy Prompt
+    </button>
+
+    <a
+      class="btn"
+      href="https://chatgpt.com/"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Open ChatGPT
+    </a>
+
+    <button
+      id="resetAlert"
+      class="secondary"
+    >
+      Reset Alert
+    </button>
+
+  </div>
+
+  <p id="alertStatus" class="muted" role="status">
+
+    Copy the prompt, open ChatGPT, paste and send.
+    Always verify the original research sources.
+
+  </p>
+
+</section>
+
+
+<!-- MARKET INTELLIGENCE QUESTIONS -->
 
 <section>
 
-  <h2>02 · Market intelligence</h2>
+  <h2>03 · Market Intelligence</h2>
 
   <p class="muted">
-    Choose a question, open Google AI Search,
+
+    Choose a research category, open Google AI Search,
     and verify the original sources.
+
   </p>
 
   <div class="grid" id="questions"></div>
@@ -327,12 +428,13 @@ select:focus-visible{
 
 <section class="panel">
 
-  <h2>03 · Daily acquisition checklist</h2>
+  <h2>04 · Daily Acquisition Checklist</h2>
 
   <p class="muted">
-    Screen 10 properties, analyze 3,
-    and hand qualified seller opportunities
-    to the team.
+
+    Screen 10 properties, analyze 3, and hand
+    qualified seller opportunities to the team.
+
   </p>
 
   <progress id="progress" max="8" value="0"></progress>
@@ -342,7 +444,7 @@ select:focus-visible{
   <div id="tasks"></div>
 
   <button class="secondary" id="clearTasks">
-    Reset checklist
+    Reset Checklist
   </button>
 
 </section>
@@ -359,9 +461,11 @@ select:focus-visible{
   </strong>
 
   <p>
+
     Evidence Before Selection.
     Numbers Before Negotiation.
     Profitability Before Acquisition.
+
   </p>
 
 </footer>
@@ -370,7 +474,7 @@ select:focus-visible{
 <script>
 
 
-// ALL 50 US STATES
+// ALL 50 STATES
 
 const states = [
 
@@ -436,73 +540,394 @@ states.forEach(state => {
 });
 
 
-// MARKET INTELLIGENCE QUESTIONS
+// ALERT TYPES
+
+const alertTypes = [
+
+  "Investor Movement",
+
+  "Flipping Activity",
+
+  "Migration Intelligence",
+
+  "Development Alert",
+
+  "Employment Growth",
+
+  "Seller Motivation",
+
+  "Inventory Alert",
+
+  "Negotiation Opportunities",
+
+  "Distressed Property Alert",
+
+  "Market Risk Alert",
+
+  "Daily Market Update"
+
+];
+
+alertTypes.forEach(type => {
+
+  $("alertType").add(new Option(type,type));
+
+});
+
+
+// AUTOMATIC LOCAL DATE
+
+function localDate(){
+
+  const d = new Date();
+
+  return [
+
+    d.getFullYear(),
+
+    String(d.getMonth()+1).padStart(2,"0"),
+
+    String(d.getDate()).padStart(2,"0")
+
+  ].join("-");
+
+}
+
+$("alertDate").value = localDate();
+
+
+// SMART ALERT PROMPT GENERATOR
+
+function buildAlert(){
+
+  const state = $("state").value;
+
+  const city = $("city").value.trim();
+
+  const zip = $("zip").value.trim();
+
+  const alertType = $("alertType").value;
+
+  const date = $("alertDate").value || localDate();
+
+  const language = $("alertLang").value;
+
+
+  if(!state){
+
+    $("alertPrompt").value = "";
+
+    $("copyAlert").disabled = true;
+
+    $("alertStatus").textContent =
+      "Select your assigned state to begin.";
+
+    return;
+
+  }
+
+
+  if(zip && !/^\d{5}$/.test(zip)){
+
+    $("alertPrompt").value = "";
+
+    $("copyAlert").disabled = true;
+
+    $("alertStatus").textContent =
+      "Enter a valid 5-digit ZIP code or leave it blank.";
+
+    return;
+
+  }
+
+
+  $("copyAlert").disabled = false;
+
+
+  const area = [city,zip]
+    .filter(Boolean)
+    .join(", ") || "Not specified";
+
+
+  $("alertPrompt").value = `
+
+Act as a professional US Real Estate Acquisition Research Assistant working under the AB Market-to-Deal Strategy by Amaila Brooks, MUSA Real Estate Community.
+
+Your responsibility is to assist beginner real estate acquisition students with practical, easy-to-understand market research.
+
+AB | MARKET INTELLIGENCE ALERT
+
+State: ${state}
+City / ZIP Code: ${area}
+Alert Type: ${alertType}
+Date: ${date}
+Response Language: ${language}
+
+
+RESEARCH INSTRUCTIONS:
+
+1. Focus strictly on the selected state, city or ZIP code. Do not recommend unrelated markets or other states.
+
+2. If only a state is provided, identify a maximum of three suitable cities or ZIP codes supported by actual evidence.
+
+3. Use the latest available reliable market information as of the requested date. Include original source dates.
+
+4. Prioritize actual investor movement, completed property transactions, recent sold properties, available inventory, seller motivation, price reductions, employment, migration and development where relevant to the selected alert.
+
+5. Explain everything in simple, beginner-friendly language. Avoid complicated terminology, unnecessary statistics and lengthy reports.
+
+6. Keep the response concise, practical and approximately 250 words or less, excluding source links.
+
+7. Provide a maximum of three useful and direct research links. Do not overwhelm students with websites, unrelated resources or additional research tasks.
+
+8. Explain exactly what the student should check on each recommended website.
+
+9. Do not recommend locations simply because properties are affordable. Recommendations must be supported by available market evidence.
+
+10. Do not apply identical asking prices, ARV ranges or property filters across different markets.
+
+11. Clearly distinguish verified facts, estimates and unavailable information. Never fabricate statistics, investor activity, news, property records or website links.
+
+12. Distinguish ZIP-level evidence from city, county and metro-level data.
+
+13. If live data cannot be accessed, clearly explain the limitation and provide one simple verification step instead of generating hypothetical recommendations.
+
+
+REQUIRED RESPONSE FORMAT:
+
+
+AB | MARKET INTELLIGENCE ALERT
+
+State:
+City / ZIP Code:
+Alert Type:
+Date:
+Market Signal: Positive / Caution / Insufficient Evidence
+
+
+01. WHAT'S HAPPENING?
+
+Explain the most relevant market development in two or three simple sentences.
+
+Include the date of the information.
+
+
+02. WHY DOES IT MATTER?
+
+Explain how this development may affect investor activity, housing demand, seller motivation or real estate acquisition opportunities.
+
+
+03. WHERE SHOULD I FOCUS?
+
+Identify specific evidence-supported cities, neighbourhoods or ZIP codes.
+
+Clearly explain why these locations deserve further investigation.
+
+Avoid suggesting unsupported locations.
+
+
+04. WHAT SHOULD I LOOK FOR?
+
+Provide practical property selection criteria relevant to this alert.
+
+Only include relevant information, such as property type, asking price, condition, living square footage, recent sold comparables, days on market and price reductions.
+
+Use price ranges only when supported by local evidence.
+
+
+05. STUDENT ACTION
+
+Provide a maximum of three simple and specific actions.
+
+Explain exactly what to search, where to search and what information to verify.
+
+Students may contact sellers or listing agents for initial property information and submit qualified opportunities to the acquisition team.
+
+Do not instruct students to independently finalize negotiations or contracts.
+
+
+06. USEFUL LINKS
+
+Provide a maximum of three direct and relevant links:
+
+- One original research or news source.
+- One property search link, only where relevant.
+- One sold comparable or market verification link, only where relevant.
+
+Explain briefly what to check on each website.
+
+Never fabricate links.
+
+
+07. ACQUISITION MANAGER'S NOTE
+
+Provide a short conclusion explaining whether the selected area deserves further investigation, requires caution or has insufficient evidence.
+
+Do not present research findings as guaranteed profitable deals.
+
+Market intelligence is a research signal, not automatic deal approval.
+
+
+Follow the evidence and allow it to select the market.
+
+— Amaila Brooks | MUSA Real Estate Community
+
+  `.trim();
+
+
+  $("alertStatus").textContent =
+
+    "Your prompt is ready. Copy it and paste it into ChatGPT.";
+
+}
+
+
+// COPY GENERATED ALERT
+
+$("copyAlert").onclick = async()=>{
+
+  const prompt = $("alertPrompt").value;
+
+  if(!prompt) return;
+
+  try{
+
+    await navigator.clipboard.writeText(prompt);
+
+    $("alertStatus").textContent =
+
+      "Prompt copied successfully. Open ChatGPT and paste it.";
+
+  }catch{
+
+    $("alertPrompt").focus();
+
+    $("alertPrompt").select();
+
+    $("alertStatus").textContent =
+
+      "Press Ctrl+C to copy the selected prompt.";
+
+  }
+
+};
+
+
+// RESET SMART ALERT
+
+$("resetAlert").onclick = ()=>{
+
+  $("alertType").selectedIndex = 0;
+
+  $("alertDate").value = localDate();
+
+  $("alertLang").selectedIndex = 0;
+
+  buildAlert();
+
+};
+
+
+// RESEARCH QUESTIONS
 
 const topics = [
 
   [
-    "Investor movement",
-    "Where are investors actively purchasing single-family houses in"
+
+    "Investor Movement",
+
+    "Where are real estate investors actively purchasing single-family houses in"
+
   ],
 
   [
-    "Flipping activity",
-    "Which areas have documented purchase-to-renovation-to-resale transactions in"
+
+    "Flipping Activity",
+
+    "Which locations have documented purchase-to-renovation-to-resale transactions in"
+
   ],
 
   [
-    "Migration intelligence",
+
+    "Migration Intelligence",
+
     "Where are people moving from and why are they relocating to"
+
   ],
 
   [
-    "Development intelligence",
+
+    "Development Intelligence",
+
     "What major residential, commercial and infrastructure projects could affect housing demand in"
+
   ],
 
   [
-    "Employment growth",
-    "Which areas have job growth and employer expansions in"
+
+    "Employment Growth",
+
+    "Which areas have job growth and major employer expansions in"
+
   ],
 
   [
-    "Seller motivation",
-    "Which areas have increasing inventory, price reductions, extended days on market and back-on-market properties in"
+
+    "Seller Motivation",
+
+    "Which areas have increasing housing inventory, repeated price reductions, extended days on market and back-on-market properties in"
+
   ],
 
   [
-    "Negotiation opportunities",
-    "Where are single-family houses closing below original asking prices in"
+
+    "Negotiation Opportunities",
+
+    "Where are single-family houses consistently closing below their original asking prices in"
+
   ],
 
   [
-    "Neighborhood redevelopment",
-    "Which neighborhoods have documented redevelopment and investor activity in"
+
+    "Neighborhood Redevelopment",
+
+    "Which neighborhoods have documented redevelopment, renovation and investor purchasing activity in"
+
   ],
 
   [
-    "Distressed properties",
-    "Where are foreclosures, vacant homes and distressed listings available in"
+
+    "Distressed Properties",
+
+    "Where are foreclosures, vacant homes and distressed residential listings available in"
+
   ],
 
   [
-    "Market liquidity",
-    "Which areas have sufficient closed sales, pending sales and inventory turnover in"
+
+    "Market Liquidity",
+
+    "Which areas have sufficient closed sales, active inventory, pending sales and healthy inventory turnover in"
+
   ],
 
   [
+
     "Acquisition and ARV",
+
     "Which areas have active single-family inventory and comparable renovated closed sales supporting realistic net profitability in"
+
   ]
 
 ];
 
 
-// AUTOMATIC QUESTION INSTRUCTIONS
+// BEGINNER FRIENDLY GOOGLE AI INSTRUCTIONS
 
 const suffix =
 
-  " Prioritize the latest available data, including Q3 and Q4 2026 where relevant. Provide actual statistics, cities, ZIP codes, property-level examples where applicable, original source links and publication dates. Identify missing evidence and do not invent data.";
+  " Use the latest available reliable data. Focus strictly on the selected location. Explain everything in simple beginner-friendly language. Keep the answer within approximately 250 words. Provide at most three evidence-supported locations, three relevant direct research links with publication dates, and three practical student actions. Avoid unnecessary websites and complicated reports. Do not fabricate statistics, transactions, locations or links. Clearly disclose missing evidence.";
 
 
 // DAILY ACQUISITION TASKS
@@ -528,7 +953,7 @@ const tasks = [
 ];
 
 
-// CREATE HTML ELEMENTS
+// CREATE ELEMENTS
 
 function el(tag,text,cls){
 
@@ -570,7 +995,7 @@ function openSearch(question){
 }
 
 
-// GENERATE MARKET QUESTIONS
+// MARKET RESEARCH QUESTION GENERATOR
 
 function render(){
 
@@ -579,6 +1004,10 @@ function render(){
   const city = $("city").value.trim();
 
   const zip = $("zip").value.trim();
+
+
+  const validZip = !zip || /^\d{5}$/.test(zip);
+
 
   const area = [
 
@@ -591,18 +1020,21 @@ function render(){
   ].filter(Boolean).join(", ");
 
 
-  $("location").textContent = state
+  $("location").textContent = !state
 
-    ? "Working market: " + area
+    ? "Select your assigned state to begin."
 
-    : "Select your assigned state to begin.";
+    : !validZip
+
+      ? "Please enter a valid 5-digit ZIP code."
+
+      : "Working market: " + area;
 
 
   $("questions").replaceChildren();
 
 
   topics.forEach(([title,stem],index)=>{
-
 
     const article = el("article","");
 
@@ -636,12 +1068,12 @@ function render(){
     );
 
 
-    const actions = el("div","","actions");
-
-
     const question =
 
       stem + " " + area + "?" + suffix;
+
+
+    const actions = el("div","","actions");
 
 
     const searchButton =
@@ -651,12 +1083,12 @@ function render(){
 
     const copyButton =
 
-      el("button","Copy question","secondary");
+      el("button","Copy Question","secondary");
 
 
-    searchButton.disabled = !state;
+    searchButton.disabled = !state || !validZip;
 
-    copyButton.disabled = !state;
+    copyButton.disabled = !state || !validZip;
 
 
     searchButton.onclick = ()=>{
@@ -697,13 +1129,15 @@ function render(){
 
     $("questions").append(article);
 
-
   });
+
+
+  buildAlert();
 
 }
 
 
-// UPDATE SELECTED MARKET
+// UPDATE WORKING MARKET
 
 ["state","city","zip"].forEach(id=>{
 
@@ -712,7 +1146,16 @@ function render(){
 });
 
 
-// RESET MARKET
+// UPDATE SMART ALERT SETTINGS
+
+["alertType","alertDate","alertLang"].forEach(id=>{
+
+  $(id).addEventListener("input",buildAlert);
+
+});
+
+
+// RESET WORKING MARKET
 
 $("reset").onclick = ()=>{
 
@@ -729,7 +1172,7 @@ $("reset").onclick = ()=>{
 };
 
 
-// CHECKLIST PROGRESS
+// DAILY CHECKLIST PROGRESS
 
 function update(){
 
@@ -738,6 +1181,7 @@ function update(){
     ...document.querySelectorAll("#tasks input")
 
   ];
+
 
   const completed =
 
@@ -849,5 +1293,4 @@ update();
 </script>
 
 </body>
-
 </html>
